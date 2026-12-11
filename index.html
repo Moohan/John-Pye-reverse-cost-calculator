@@ -57,7 +57,10 @@ const ids=['hammerEx','hammerVat','hammerInc','bpEx','bpVat','bpInc','deliveryEx
 const els={};ids.forEach(id=>els[id]=document.getElementById(id));
 let activeInput='total';
 function money(v){return '£'+(Number(v)||0).toFixed(2)}
-function vatRate(){return (parseFloat(vatInput.value)||20)/100}
+function vatRate(){
+const rate=parseFloat(vatInput.value);
+return (Number.isFinite(rate)?rate:20)/100;
+}
 function deliveryGross(deliveryEx){return deliveryEx*1.2}
 function multiplier(){return 1+vatRate()+0.3}
 function update(hammerEx,deliveryEx){
